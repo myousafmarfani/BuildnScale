@@ -106,6 +106,38 @@ model UptimeCheck {
   @@map("uptime_checks")
 }
 
+model Submission {
+  id              String    @id @default(cuid())
+  gmailMessageId  String    @unique
+  gmailThreadId   String
+  gmailTab        String
+
+  senderName      String
+  senderEmail     String
+
+  subject         String
+  bodyText        String    @db.Text
+  receivedAt      DateTime
+
+  type            String
+  aiScore         Int
+  aiVerdict       String
+  aiSummary       String    @db.Text
+  aiNotes         String?   @db.Text
+  aiDraftReply    String    @db.Text
+
+  status          String    @default("pending")
+  humanNotes      String?   @db.Text
+  replySent       Boolean   @default(false)
+
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([status])
+  @@index([type])
+  @@index([senderEmail])
+}
+
 // Immutable, versioned source payloads. No existing user data changes.
 model BenchmarkSnapshot {
   id             String   @id @default(cuid())
