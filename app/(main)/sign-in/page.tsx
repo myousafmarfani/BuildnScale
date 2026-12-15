@@ -34,7 +34,15 @@ export default function SignInPage() {
       }
 
       if (result?.ok) {
-        router.push('/dashboard')
+        const requested =
+          typeof window !== 'undefined'
+            ? new URLSearchParams(window.location.search).get('callbackUrl')
+            : null
+        const callbackUrl =
+          requested && requested.startsWith('/') && !requested.startsWith('//')
+            ? requested
+            : '/dashboard'
+        router.push(callbackUrl)
         router.refresh()
       }
     } catch {
